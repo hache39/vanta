@@ -1,0 +1,61 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Modal overlay ───
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: $z-modal;
+  @include flex-center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $transition-fast;
+
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+// ─── Modal panel ───
+.modal {
+  background: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: $spacing-md;
+  width: 100%;
+  max-width: 480px;
+  transform: translateY(16px);
+  transition: transform $transition-base;
+  animation: fadeIn 0.3s ease forwards;
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-sm;
+
+    h3 { font-size: 16px; }
+  }
+
+  &__close {
+    color: var(--color-gray-mid);
+    padding: 4px;
+    border-radius: 4px;
+    transition: color $transition-fast;
+
+    &:hover { color: var(--color-white); }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: $spacing-sm;
+  }
+}

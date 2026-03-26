@@ -1,0 +1,37 @@
+// ─── Colores ───
+$black:       #030303;
+$white:       #FAFAFA;
+$fog:         #D1D5DB;
+$gray-mid:    #8B8B8B;
+$gray-dark:   #1A1A1A;
+$gray-surface:#111111;
+$gold:        #C9A96E;
+$gold-dim:    rgba(201, 169, 110, 0.15);
+$red-danger:  #E05555;
+$green-ok:    #4CAF7D;
+
+// ─── Tipografía ───
+$font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+// ─── Spacing ───
+$spacing-xs:  0.5rem;
+$spacing-sm:  1rem;
+$spacing-md:  2rem;
+$spacing-lg:  4rem;
+$spacing-xl:  8rem;
+
+// ─── Transiciones ───
+$transition-fast:   0.2s ease;
+$transition-base:   0.4s ease;
+$transition-slow:   0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+// ─── Z-index ───
+$z-loader:   9999;
+$z-cursor:   9998;
+$z-modal:    500;
+$z-nav:      100;
+$z-overlay:  200;
+
+// ─── Sidebar ───
+$sidebar-width: 240px;
+$topbar-height: 64px;

@@ -1,0 +1,37 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Topbar ───
+.topbar {
+  grid-column: 2;
+  grid-row: 1;
+  @include flex-between;
+  padding: 0 $spacing-md;
+  background: var(--color-black);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: $z-nav;
+
+  @include breakpoint(tabletmobile) {
+    grid-column: 1;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-white);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}

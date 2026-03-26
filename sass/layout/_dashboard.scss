@@ -1,0 +1,36 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Layout principal del dashboard ───
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--topbar-height) 1fr;
+  min-height: 100vh;
+
+  @include breakpoint(tabletmobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Área de contenido ───
+.dashboard-content {
+  grid-column: 2;
+  grid-row: 2;
+  padding: $spacing-md;
+  overflow-y: auto;
+
+  @include breakpoint(tabletmobile) {
+    grid-column: 1;
+  }
+}
+
+// ─── Page header ───
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-md;
+
+  &__title {
+    h2 { margin-bottom: 4px; }
+  }
+}

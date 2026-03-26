@@ -1,0 +1,35 @@
+// ─── Vanta — Entry point de estilos ───
+// Orden: abstracts → base → components → layout → pages → themes → vendors
+
+// Abstracts
+@use 'abstracts/variables';
+@use 'abstracts/functions';
+@use 'abstracts/mixins';
+@use 'abstracts/placeholders';
+
+// Base
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+
+// Components
+@use 'components/button';
+@use 'components/table';
+@use 'components/modal';
+@use 'components/form';
+@use 'components/toast';
+
+// Layout
+@use 'layout/dashboard' as layout-dashboard;
+@use 'layout/sidebar';
+@use 'layout/topbar';
+
+// Pages
+@use 'pages/login';
+@use 'pages/dashboard' as pages-dashboard;
+
+// Themes
+@use 'themes/default';
+
+// Vendors
+@use 'vendors/vendors';

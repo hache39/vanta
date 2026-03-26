@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Página de login ───
+.login-page {
+  @include flex-center;
+  min-height: 100vh;
+  background: var(--color-black);
+  position: relative;
+  overflow: hidden;
+
+  // ─── Fondo decorativo ───
+  &::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201, 169, 110, 0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: $spacing-lg $spacing-md;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.5s ease forwards;
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-md;
+
+    .eyebrow { margin-bottom: $spacing-xs; }
+    h1 { margin-bottom: 8px; }
+    p  { font-size: 14px; }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .btn--primary {
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 12px;
+    font-size: 15px;
+  }
+}

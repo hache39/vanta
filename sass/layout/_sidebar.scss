@@ -1,0 +1,83 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Sidebar ───
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  background: var(--color-surface);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  padding: $spacing-md $spacing-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  @include breakpoint(tabletmobile) {
+    display: none;
+
+    &.open {
+      display: flex;
+      position: fixed;
+      width: var(--sidebar-width);
+      z-index: $z-nav;
+    }
+  }
+
+  // ─── Logo ───
+  &__logo {
+    padding: 0 $spacing-xs;
+    margin-bottom: $spacing-xs;
+
+    span {
+      display: block;
+    }
+  }
+
+  // ─── Nav ───
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  // ─── Nav item ───
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 10px $spacing-sm;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-gray-mid);
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--color-white);
+    }
+
+    &.active {
+      background: var(--color-gold-dim);
+      color: var(--color-gold);
+    }
+  }
+
+  // ─── Footer del sidebar ───
+  &__footer {
+    font-size: 12px;
+    color: var(--color-gray-mid);
+    padding: 0 $spacing-xs;
+  }
+}
